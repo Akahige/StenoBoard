@@ -1,3 +1,12 @@
+26.10.22
+   Magnification/Accessibility (delayed swipe)
+      src/de/software_lab/stenoboard/StenoView.java
+      src/de/software_lab/stenoboard/ZoomAccessibilityService.java
+      AndroidManifest.xml
+      res/values/strings.xml
+      res/xml/zoom_accessibility_service.xml
+      README
+
 26.10.14
    Target SDK 37 (Android 17)
 

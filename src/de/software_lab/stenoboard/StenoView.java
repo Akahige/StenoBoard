@@ -1,4 +1,4 @@
-// 30sep26 Software Lab. Alexander Burger
+// 22oct26 Software Lab. Alexander Burger
 
 package de.software_lab.stenoboard;
 
@@ -36,7 +36,7 @@ public class StenoView extends View implements RecognitionListener {
    SharedPreferences Prefs;
    float Max, Width, Height, Size, OrgX, OrgY, PadX, PadY;
    int Pos, Dir, Rpt, RptN;
-   boolean Off, Beg, Shift, Punct, Digit, Cntrl, AltGr, Funct, Upc, Clk;
+   boolean Off, Mag, Beg, Shift, Punct, Digit, Cntrl, AltGr, Funct, Upc, Clk;
    int Num, Repeat, Repeat2, Repeat3, Vis, Wipe, Auto, Auto1, ClkId;
    long ActTime, TapTime;
    float BegX, BegY, PX, PY, MX, MY, TapX, TapY;
@@ -44,6 +44,7 @@ public class StenoView extends View implements RecognitionListener {
    final Paint Text2 = new Paint();
    final Paint[] Lines = new Paint[5];
    final int[] Colors = new int[]{Color.WHITE, Color.BLACK, Color.RED, Color.GREEN, Color.BLUE};
+   final Intent MagIntent = new Intent("de.software_lab.stenoboard.action.ZOOM");
    SoundPool Click;
    String Dict[];
    File DictFile;
@@ -60,6 +61,7 @@ public class StenoView extends View implements RecognitionListener {
    final static int DLY = 80;
    final static int MOV = 300;
    final static int TAP = 800;
+   final static int MAG = 1000;
 
    final static int Dirs[] = {
       1, 2, 3, 0, 5, 4, 3, 0, 1, 8, 7, 0, 5, 6, 7, 0
@@ -163,6 +165,7 @@ public class StenoView extends View implements RecognitionListener {
       }
       Max = getResources().getDisplayMetrics().densityDpi * 0.5f;  // 0.5 inch
       DictFile = new File(context.getFilesDir().getPath() + "Dict");
+      MagIntent.setPackage("de.software_lab.stenoboard");
       Click = new SoundPool.Builder()
          .setMaxStreams(1)
          .setAudioAttributes(new AudioAttributes.Builder()
@@ -242,8 +245,9 @@ public class StenoView extends View implements RecognitionListener {
          if (Beg) {
             x = (MX = ev.getX()) - BegX;
             y = (MY = ev.getY()) - BegY;
+            long lapse = ev.getEventTime() - ActTime ;
             if (Off) {
-               if (ActTime < 0  ||  ev.getEventTime() - ActTime < MOV) {
+               if (ActTime < 0  ||  lapse < MOV) {
                   if (ActTime == -1  ||  BegX >= PadX  &&  BegX < PadX + Size * 3  &&  BegY >= PadY  &&  BegY < PadY + Size * 3) {
                      if (Math.abs(x) >= Math.abs(y)) {
                         if (x <= -Size/8  ||  x >= Size/8) {
@@ -294,6 +298,11 @@ public class StenoView extends View implements RecognitionListener {
                         BegX += x;
                      }
                   }
+               }
+               else if (Mag  ||  lapse < MAG  &&  (x <= -Size/4  ||  x >= Size/4  ||  y <= -Size/4  ||  y >= Size/4)) {
+                  MagIntent.putExtra("centerX", ev.getX());
+                  MagIntent.putExtra("centerY", ev.getY());
+                  setMag(true);
                }
             }
             else {
@@ -1112,6 +1121,8 @@ public class StenoView extends View implements RecognitionListener {
       Beg = false;
       if (Off) {
          Off = false;
+         if (Mag)
+            setMag(false);
          Ime.setCandidatesViewShown(true);
       }
    }
@@ -1242,6 +1253,11 @@ public class StenoView extends View implements RecognitionListener {
          Ime.sendDownUpKeyEvents(KeyEvent.KEYCODE_DEL);
          --Wipe;
       }
+   }
+
+   void setMag(boolean mag) {
+      MagIntent.putExtra("scale", (Mag = mag)? 2.0f : 0.0f);
+      getContext().sendBroadcast(MagIntent);
    }
 
    public void onBeginningOfSpeech() {}

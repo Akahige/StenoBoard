@@ -1,15 +1,15 @@
-# 14oct26 Software Lab. Alexander Burger
+# 22oct26 Software Lab. Alexander Burger
 
 ## openjdk-21-jdk-headless
 
-VERS=53
-NAME=26.10.14
+VERS=54
+NAME=26.10.22
 
 MINSDK=24
 TARGET=37
 BUNDLE=../bundle-tools
 TOOL=bundletool-all-1.18.3.jar
-PLATFORM=../platforms/android-35
+PLATFORM=../platforms/android-36
 R8=../cmdline-tools/lib/r8.jar
 
 ### Build Bundle ###

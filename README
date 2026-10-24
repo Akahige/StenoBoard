@@ -1,5 +1,5 @@
 # VIP (=: flat T)
-# 25aug26 Software Lab. Alexander Burger
+# 23oct26 Software Lab. Alexander Burger
 
       StenoBoard
       ==========
@@ -131,6 +131,11 @@ Swiping vertically outside the fields and pad area adjusts the display
 brightness, and swiping horizontally adjusts the audio volume. To enable
 these two, the "Modify settings" permission must be granted to the
 StenoBoard App.
+
+If you delay the swipe a little (less than a second, and no matter if in
+the pad area or not), the touched area of the screen is magnified by a
+scale factor of two. For this, in "Accessibility" in the System Settings
+the option "Use StenoBoard Magnification" has to be explicitly enabled.
 
 "Normal" keys are written in the center field. They are the lower case
 letters a-z, space, plus the often used characters ",", ".", "?", "("
@@ -384,7 +389,7 @@ for Linux from the "Command line tools onl" section, unpack it,
 and use the SDK Manager to install the following packages:
 
    $ cmdline-tools/bin/sdkmanager --sdk_root=. "platform-tools"
-   $ cmdline-tools/bin/sdkmanager --sdk_root=. "platforms;android-35"
+   $ cmdline-tools/bin/sdkmanager --sdk_root=. "platforms;android-36"
    $ cmdline-tools/bin/sdkmanager --sdk_root=. "tools"
 
 To build an app bundle, we need "bundletool":
@@ -442,8 +447,7 @@ For the acoustic feedback sound thanks go to
    Alexander Burger
    Software Lab. / 7fach GmbH
    Bahnhofstr. 24a, D-86462 Langweid
-   abu@software-lab.de
-   @abu:7fach.de
+   https://smp17.simplex.im/a#yt8OZpb9qngUeqNRsxpMreyq0cHmLpqUGndQ0yeSSqI
 
 You also can ask life questions about StenoBoard at our weekly PicoLisp
 meetings
