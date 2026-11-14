@@ -1,5 +1,5 @@
 #!/usr/bin/pil
-# 24jun26 Software Lab. Alexander Burger
+# 24oct26 Software Lab. Alexander Burger
 
 (load "@lib/http.l" "@lib/xhtml.l" "@lib/svg.l")
 (load "svg.l")
@@ -46,7 +46,7 @@
                (stenoD "d" "D" "\"" "DOC" "Δ" "DEL")
                (stenoE "e" "E" "=" "NUM" "€" "LEFT")
                (stenoF "f" "F" "" "8" "" "F8")
-               (stenoG "g" "G" "`" "" "º" "")
+               (stenoG "g" "G" "`" "GET" "º" "")
                (stenoH "h" "H" "#" "-" "—" "")
                (stenoI "i" "I" "" "PASTE" "" "UP")
                (stenoJ "j" "J" "" "9" "" "F7")
