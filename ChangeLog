@@ -1,5 +1,5 @@
 26.11.28
-   Show also next proposal in AutoComplete
+   Show also next matching proposal(s) in AutoComplete
       src/de/software_lab/stenoboard/StenoView.java
 
 26.10.22

@@ -1235,11 +1235,9 @@ public class StenoView extends View implements RecognitionListener {
          String s = "·" + Dict[Auto].substring(AutoComplete.length());
 
          if (!AutoComplete.equals(Dict[Auto])) {
-            for (int i = 1;  Auto + i < Dict.length  &&  Dict[Auto + i].startsWith(AutoComplete);  ++i) {
-               if (Dict[Auto + i].indexOf('\t') < 0) {
-                  s += "·" + Dict[Auto + i].substring(AutoComplete.length());
-                  break;
-               }
+            for (int i = 1;  Auto + i < Dict.length  &&  Dict[Auto + i].startsWith(Dict[Auto + i - 1]);  ++i) {
+               if (Dict[Auto + i].indexOf('\t') < 0)
+                  s += "·" + Dict[Auto + i].substring(Dict[Auto + i - 1].length());
             }
          }
          text(s);
