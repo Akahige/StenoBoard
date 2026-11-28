@@ -1,3 +1,7 @@
+26.11.28
+   Show also next proposal in AutoComplete
+      src/de/software_lab/stenoboard/StenoView.java
+
 26.10.22
    Magnification/Accessibility (delayed swipe)
       src/de/software_lab/stenoboard/StenoView.java

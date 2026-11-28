@@ -1,9 +1,9 @@
-# 22oct26 Software Lab. Alexander Burger
+# 28nov26 Software Lab. Alexander Burger
 
 ## openjdk-21-jdk-headless
 
-VERS=54
-NAME=26.10.22
+VERS=55
+NAME=26.11.28
 
 MINSDK=24
 TARGET=37
