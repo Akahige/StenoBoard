@@ -1,5 +1,5 @@
 # VIP (=: flat T)
-# 23oct26 Software Lab. Alexander Burger
+# 04dec26 Software Lab. Alexander Burger
 
       StenoBoard
       ==========
@@ -344,16 +344,14 @@ columns.
       Download
       --------
 
-StenoBoard can be installed from PlayStore, or built locally.
+The StenoBoard APK can be installed from
 
-Sources
+   https://software-lab.de/stenoBoard.apk
+
+or built locally from the sources
 
    https://software-lab.de/StenoBoard.tgz
    https://github.com/Akahige/StenoBoard
-
-APK
-
-   https://software-lab.de/stenoBoard.apk
 
 Docs
 
@@ -380,11 +378,11 @@ Download Android Command Line Tools for Linux. For this, go to
 
 and download
 
-   commandlinetools-linux-<xxx>_latest.zip
+   commandlinetools-linux_latest.zip
 
 for Linux from the "Command line tools onl" section, unpack it,
 
-   $ unzip commandlinetools-linux-<xxx>_latest.zip
+   $ unzip commandlinetools-linux_latest.zip
 
 and use the SDK Manager to install the following packages:
 

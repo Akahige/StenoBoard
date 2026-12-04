@@ -1,3 +1,7 @@
+26.12.4
+   Remove PlayStore
+      README
+
 26.11.28
    Show also next matching proposal(s) in AutoComplete
       src/de/software_lab/stenoboard/StenoView.java
